@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+_site/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+.env.example
+
+# Local temp
+.cache/
