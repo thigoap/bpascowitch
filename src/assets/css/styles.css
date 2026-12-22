@@ -602,12 +602,12 @@ code {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0) contrast(1.06) brightness(0.92);
+  filter: saturate(0.5) contrast(1.06) brightness(0.92);
   transition: transform 500ms ease, filter 500ms ease;
 }
 .portrait-frame:hover .portrait {
-  transform: scale(1.015);
-  filter: saturate(0.1) contrast(1.04) brightness(0.95);
+  transform: scale(1.0);
+  filter: saturate(0.7) contrast(1.04) brightness(0.95);
 }
 .portrait-badge {
   position: absolute;

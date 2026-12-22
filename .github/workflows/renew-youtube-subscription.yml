@@ -1,0 +1,19 @@
+name: Renovar Inscrição PubSubHubbub YouTube
+
+on:
+  workflow_dispatch: # Permite rodar manualmente pela aba "Actions" do GitHub
+  schedule:
+    - cron: '0 0 */5 * *' # Roda automaticamente a cada 5 dias à meia-noite
+
+jobs:
+  subscribe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inscrever canal UCoNkJtAvRbc0t_KR8PSNs8w no Hub
+        run: |
+          curl -X POST "https://appspot.com" \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            -d "hub.callback=${{ secrets.VERCEL_WEBHOOK_URL }}" \
+            -d "hub.topic=https://www.youtube.com/channel/UCoNkJtAvRbc0t_KR8PSNs8w" \
+            -d "hub.verify=async" \
+            -d "hub.mode=subscribe"

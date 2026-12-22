@@ -19,11 +19,13 @@ const fs = require("fs");
 const path = require("path");
 const https = require("https");
 
+process.loadEnvFile('.env');
+
 const ROOT = path.resolve(__dirname, "..");
 const OUT_FILE = path.join(ROOT, "src", "_data", "youtube.json");
 
 const API_KEY = process.env.YOUTUBE_API_KEY || "";
-const CHANNEL_ID = process.env.YOUTUBE_CHANNEL_ID || "UCoNkJtAvRbc0t_KR8PSNs8w";
+const CHANNEL_ID = process.env.YOUTUBE_CHANNEL_ID || "";
 const CHANNEL_URL =
   process.env.YOUTUBE_CHANNEL_URL ||
   (CHANNEL_ID ? `https://www.youtube.com/channel/${CHANNEL_ID}` : "https://www.youtube.com/");
@@ -42,7 +44,7 @@ function fail(msg) {
 function getJson(url) {
   return new Promise((resolve, reject) => {
     https
-      .get(url, { headers: { "User-Agent": "bernardo-paskowitch-site/1.0" } }, (res) => {
+      .get(url, { headers: { "User-Agent": "bernardo-pascowitch-site/1.0" } }, (res) => {
         let data = "";
         res.on("data", (chunk) => (data += chunk));
         res.on("end", () => {
@@ -63,7 +65,7 @@ function getJson(url) {
 function getText(url) {
   return new Promise((resolve, reject) => {
     https
-      .get(url, { headers: { "User-Agent": "bernardo-paskowitch-site/1.0" } }, (res) => {
+      .get(url, { headers: { "User-Agent": "bernardo-pascowitch-site/1.0" } }, (res) => {
         let data = "";
         res.on("data", (chunk) => (data += chunk));
         res.on("end", () => {
