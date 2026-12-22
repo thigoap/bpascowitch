@@ -1,4 +1,4 @@
-name: Renovar Inscrição PubSubHubbub YouTube
+name: Renew PubSubHubbub YouTube Subscription every 5 days
 
 on:
   workflow_dispatch: # Permite rodar manualmente pela aba "Actions" do GitHub

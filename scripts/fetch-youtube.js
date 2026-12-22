@@ -19,7 +19,9 @@ const fs = require("fs");
 const path = require("path");
 const https = require("https");
 
-process.loadEnvFile('.env');
+if (!process.env.GITHUB_ACTIONS) {
+  process.loadEnvFile(path.join(__dirname, "..", ".env"));
+}
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT_FILE = path.join(ROOT, "src", "_data", "youtube.json");
