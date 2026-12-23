@@ -1,19 +1,19 @@
-name: Renew PubSubHubbub YouTube Subscription every 5 days
+name: Renew PubSubHubbub YouTube Subscription every 4 days
 
 on:
-  workflow_dispatch: # Permite rodar manualmente pela aba "Actions" do GitHub
+  workflow_dispatch: # Allows manual run through the "Actions" tab on GitHub
   schedule:
-    - cron: '0 0 */5 * *' # Roda automaticamente a cada 5 dias à meia-noite
+    - cron: '0 0 */4 * *' # Runs automatically at each for 4 days at midnight
 
 jobs:
   subscribe:
     runs-on: ubuntu-latest
     steps:
-      - name: Inscrever canal UCoNkJtAvRbc0t_KR8PSNs8w no Hub
+      - name: Subscribe channel UCoNkJtAvRbc0t_KR8PSNs8w to Hub
         run: |
-          curl -X POST "https://appspot.com" \
+          curl -X POST "https://pubsubhubbub.appspot.com/subscribe" \
             -H "Content-Type: application/x-www-form-urlencoded" \
             -d "hub.callback=${{ secrets.VERCEL_WEBHOOK_URL }}" \
-            -d "hub.topic=https://www.youtube.com/channel/UCoNkJtAvRbc0t_KR8PSNs8w" \
+            -d "hub.topic=https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCoNkJtAvRbc0t_KR8PSNs8w" \
             -d "hub.verify=async" \
             -d "hub.mode=subscribe"
