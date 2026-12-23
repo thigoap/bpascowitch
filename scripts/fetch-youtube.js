@@ -18,6 +18,7 @@
 const fs = require("fs");
 const path = require("path");
 const https = require("https");
+const { loadEnvFile } = require("process");
 
 if (!process.env.GITHUB_ACTIONS) {
   process.loadEnvFile(path.join(__dirname, "..", ".env"));
